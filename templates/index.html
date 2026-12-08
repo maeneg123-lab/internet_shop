@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>главная</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="hero-section">
+            <header class="site-header">
+                <div class="logo">DriveStyle</div>
+                <nav class="nav-menu">
+                    <a class="button" href="/korzin"><button>в корзину: {{ total }}</button></a>
+                </nav>
+            </header>
+            <!-- Внутренний контейнер для текста (чтобы текст не растягивался на весь экран) -->
+            <div class="hero-content">
+                <h1>Запчасти и мерч для настоящих ценителей</h1>
+            </div>
+        </div>
+        <br><br><br><br><br>
+        <h1>о нас</h1>
+        <div class="services" style="gap: 150px;">
+            <img src="https://live.staticflickr.com/3829/12197035005_c959cc06c4_b.jpg" height ="100%" width="500px" object-fit="contain" style="border-radius: 25px;" alt=""/>
+            <div class="service">
+                <h1 class="no-wrap">DriveStyle — это не просто магазин. Это культ автомобилей.</h1>
+                <h3>Мы создаем мерч и аксессуары для тех, кто живет скоростью. Для тех, кто слышит музыку в звуке мотора и видит искусство в идеальной траектории.</h3>
+                <h3>Каждая футболка, каждый брелок и каждая деталь созданы с вниманием к инженерной точности. Мы не гонимся за масс-маркетом. Мы создаем стиль для настоящих энтузиастов, которые знают, что такое настоящая мощь.</h3>
+                <h1>Добро пожаловать в клуб ценителей.</h1>
+            </div>
+        </div>
+        <br><br><br><br><br>
+        <h1>Почему мы?</h1>
+        <div class="services-product" style="padding: 115px;">
+            <div class="service">
+                <h1 class="no-wrap">🚚 Быстрая доставка</h1>
+                <h3>СДЭК по всей России</h3>
+            </div>
+            <br>
+            <div class="service">
+                <h1 class="no-wrap">🛡️ Гарантия качества </h1>
+                <h3>Оригинальный мерч и аксессуары</h3>
+            </div>
+            <br>
+            <div class="service">
+                <h1 class="no-wrap">💳 Удобная оплата</h1>
+                <h3>Картой онлайн или при получении</h3>
+            </div>
+            <br>
+            <div class="service">
+                <h1 class="no-wrap">🔄 Легкий возврат</h1>
+                <h3>Если что-то не подошло</h3>
+            </div>
+        </div>
+        <br><br><br><br><br>
+        <h1 id="products">товары</h1>
+        <div class="services">
+            {% for c in categories %}
+            {% if c.name == name %}
+                <a class="button" href="{{ c.url }}#products"><button class="button2">{{ c.name }}</button></a>
+            {% else %}
+                <a class="button" href="{{ c.url }}#products"><button>{{ c.name }}</button></a>
+            {% endif %}
+            {% endfor %}
+        </div>
+        <div class="products">
+            {% for p in products %}
+            {% if p.ID == 1 %}
+            <div class="services-product">
+            {% endif %}
+            <div class="service">
+            <a href="/product/{{ p.ID }}" class="product">
+                <img src="{{ p.url }}" height ="100%" width="200px" object-fit="contain" alt=""/>
+                <h1>{{ p.Name }}</h1>
+                <h3>цена: {{ p.Price }}</h3>
+            </a>
+            <a class="button" href="/kor/{{ p.ID }}"><button>в корзину</button></a>
+            </div>
+            {% if p.ID % 4 == 0 %}
+                </div>
+                <div class="services-product">
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

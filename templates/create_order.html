@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>оформление заказа</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>сумма заказа: {{ total }}</h1>
+        <h1>доставка СДЭК</h1>
+        <form action="/dost" method="post">
+            <input type="text" name="name" placeholder="введите город" required>
+            <button type="submit" style="background-color: #F97316;">расчет доставки</button>
+        </form>
+        <br>
+        <a class="button" href="/"><button class="button2">назад</button></a>
+    </div>
+</body>
+</html>

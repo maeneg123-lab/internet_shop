@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>корзина</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>товары</h1>
+        <div class="service">
+            {% for k in korzin %}
+            <div class="product">
+                <h1>{{ k.Name }}</h1>
+                <h3>цена: {{ k.Price }}</h3>
+            </div>
+            <br>
+            {% endfor %}
+            <h1>ИТОГО: {{ total }}</h1>
+            <a class="button" href="/order"><button>заказать</button></a>
+            <br><br>
+            <a class="button" href="/"><button class="button2">назад</button></a>
+        </div>
+    </div>
+</body>
+</html>

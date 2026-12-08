@@ -1,0 +1,595 @@
+body {
+    background-color: #F4F7F6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    /* align-items: center; <-- ЛУЧШЕ УБРАТЬ, чтобы контент шел сверху вниз */
+    min-height: 100vh; /* <-- ГЛАВНОЕ ИЗМЕНЕНИЕ */
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.products {
+    align-items: stretch;
+    margin-bottom: 10px
+    display: flex;
+    flex-direction: column; /* Элементы идут друг под другом */
+    align-items: center;    /* Центрируем всё по горизонтали */
+    gap: 0px;              /* Расстояние между карточкой и "тест" */
+    width: 100%;
+    max-width: 1000px;       /* Ограничиваем ширину, чтобы не растягивалось */
+    animation: slideUp 0.8s ease-out forwards;
+    /* --- ДОБАВИТЬ ЭТО --- */
+    display: flex;
+    flex-direction: column;  /* Элементы идут друг под другом */
+    align-items: center;     /* Центрирует блоки (картинки, формы) по горизонтали */
+    justify-content: center; /* (Опционально) Центрирует по вертикали, если есть свободное место */
+}
+
+.service {
+    align-items: stretch;
+    margin-bottom: 10px
+    display: flex;
+    flex-direction: column; /* Элементы идут друг под другом */
+    align-items: center;    /* Центрируем всё по горизонтали */
+    gap: 0px;              /* Расстояние между карточкой и "тест" */
+    width: 100%;
+    max-width: 800px;       /* Ограничиваем ширину, чтобы не растягивалось */
+    animation: slideUp 0.8s ease-out forwards;
+    /* --- ДОБАВИТЬ ЭТО --- */
+    display: flex;
+    flex-direction: column;  /* Элементы идут друг под другом */
+    align-items: center;     /* Центрирует блоки (картинки, формы) по горизонтали */
+    justify-content: center; /* (Опционально) Центрирует по вертикали, если есть свободное место */
+}
+
+/* Карточка товара */
+.product {
+    border-radius: 25px;
+    background-color: #FFFFFF;
+    color: #333;
+    text-decoration: none;
+
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Распределяет контент (картинка сверху, кнопка снизу) */
+    gap: 10px;
+
+    width: 250px; /* Фиксированная ширина карточки */
+    max-width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    animation: slideUp 0.8s ease-out forwards;
+    transition: transform 0.2s;
+}
+
+.services {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 25px; /* Закругленные углы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+    gap: 20px;              /* Расстояние между карточкой и "тест" */
+    display: flex;
+    flex-direction: row;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+/* Адаптация для телефонов (экраны до 768px) */
+@media (max-width: 768px) {
+    .services {
+        /* 1. Меняем направление с "ряд" на "колонка" */
+        flex-direction: column;
+
+        /* 2. Выравниваем карточки по центру */
+        align-items: center;
+
+        /* 3. Уменьшаем внутренние отступы, чтобы карточкам было больше места */
+        padding: 20px;
+
+        /* 4. Убираем лишние отступы по бокам (если они есть) */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Если карточки внутри .services (например .service или .product) имеют фиксированную ширину,
+       на телефоне ее нужно растянуть */
+    .services .service,
+    .services .product {
+        width: 100%;       /* Карточка занимает всю ширину экрана */
+        max-width: 100%;   /* Убираем ограничения по максимальной ширине */
+    }
+}
+
+/* Добавим эффект при наведении */
+.button2:hover {
+    background-color: #1E3A8A;
+    color: white;
+}
+
+.button2 {
+    box-shadow: 3px 12px 4px rgba(61, 105, 16, 0.5);
+    border: 2px solid #1E3A8A;     /* Добавляем синюю рамку */
+    background-color: white;
+    color: black;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    height: 55px;
+    transition: background-color 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.05);
+}
+
+/* Адаптивность для телефонов */
+@media (max-width: 768px) {
+
+    /* 1. Контейнер с карточками */
+    .services {
+        /* Вместо нескольких колонок делаем одну */
+        grid-template-columns: 1fr !important;
+
+        /* Или, если вы используете flex вместо grid: */
+        /* flex-direction: column; */
+        /* align-items: center; */
+    }
+
+    /* 2. Сама карточка */
+    .service {
+        width: 100%; /* Карточка занимает всю ширину экрана */
+        max-width: 100%; /* Убираем ограничения */
+        margin-bottom: 20px; /* Отступ между карточками */
+    }
+}
+
+/* Контейнер для карточек */
+.services-product {
+    /* Используем Grid для сетки */
+    display: grid;
+    /* Эта магия создает колонки: минимум 250px, а если места хватает — растягиваются */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 100px;
+
+    /* Оформление */
+    width: 100%;
+    padding: 40px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.header {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 25px; /* Закругленные углы */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: slideUp 0.8s ease-out forwards;
+    gap: 350px;              /* Расстояние между карточкой и "тест" */
+    display: flex;
+    flex-direction: row;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+* Стили для таблицы */
+.price-table {
+    width: 100%; /* Таблица растягивается на всю ширину карточки */
+    border-collapse: collapse; /* Убираем двойные рамки между ячейками */
+    margin-top: 20px;
+    font-size: 16px;
+    text-align: left;
+}
+
+/* Стили для шапки таблицы */
+.price-table th {
+    background-color: #F3F4F6; /* Синий фон, как у кнопок */
+    color: #374151;              /* Белый текст */
+    padding: 12px 15px;        /* Отступы внутри ячеек */
+    font-weight: bold;
+}
+
+/* Стили для обычных ячеек */
+.price-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee; /* Светлая линия между строками */
+    color: #333;
+}
+
+/* Эффект при наведении на строку (чтобы было удобно читать) */
+.price-table tbody tr:hover {
+    background-color: #f9f9f9; /* Легкий серый фон */
+}
+
+/* Закругляем углы у верхних ячеек шапки */
+.price-table th:first-child {
+    border-top-left-radius: 8px;
+}
+.price-table th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.hero-section {
+    /* 1. Указываем путь к картинке. Она должна лежать в static/images/ */
+    background-image: url('/static/images/2023_porsche_911_gt3_rs_17_2560x1440.jpg');
+
+    /* 2. Картинка растягивается на весь блок, сохраняя пропорции */
+    background-size: cover;
+
+    /* 3. Центрируем картинку */
+    background-position: center;
+
+    /* 4. Чтобы картинка не повторялась */
+    background-repeat: no-repeat;
+
+    /* 5. Делаем блок на всю ширину и задаем высоту */
+    width: 100%;
+    height: 850px;
+
+    /* 6. Делаем блок Flex-контейнером, чтобы центрировать текст */
+    display: flex;
+    align-items: center; /* Центрируем по вертикали */
+    justify-content: center; /* Центрируем по горизонтали */
+
+    /* 7. Добавляем затемнение, чтобы белый текст было видно на любой картинке */
+    position: relative;
+}
+
+/* Затемняющий слой поверх картинки */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Черный цвет с прозрачностью 50% */
+    z-index: 1; /* Слой выше картинки, но ниже текста */
+}
+
+/* Контейнер для текста */
+.hero-content {
+    position: relative;
+    z-index: 2; /* Текст поверх затемнения */
+    text-align: center;
+    color: white; /* Белый текст */
+    max-width: 800px; /* Ограничиваем ширину текста, чтобы он не растягивался */
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+/* --- Стили для шапки --- */
+.site-header {
+    position: absolute; /* Отрываем от потока и кладем поверх картинки */
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Логотип слева, меню справа */
+    align-items: center;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    z-index: 10; /* Чтобы шапка была выше затемнения и текста */
+
+    /* Полупрозрачный фон для читаемости (по желанию) */
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px); /* Эффект стекла (опционально) */
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #60a5fa; /* Голубой при наведении */
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.site-header {
+    position: absolute; /* Отрываем от потока и кладем поверх картинки */
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Логотип слева, меню справа */
+    align-items: center;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    z-index: 10; /* Чтобы шапка была выше затемнения и текста */
+
+    /* Полупрозрачный фон для читаемости (по желанию) */
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px); /* Эффект стекла (опционально) */
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #60a5fa; /* Голубой при наведении */
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.no-wrap {
+    white-space: nowrap;
+}
+
+.card {
+    width: 100%;
+    background-color: #FFFFFF;
+    padding: 10px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center; /* Центрирует текст */
+    animation: slideUp 0.8s ease-out forwards;
+
+    /* --- ДОБАВИТЬ ЭТО --- */
+    display: flex;
+    flex-direction: column;  /* Элементы идут друг под другом */
+    align-items: center;     /* Центрирует блоки (картинки, формы) по горизонтали */
+    justify-content: center; /* (Опционально) Центрирует по вертикали, если есть свободное место */
+}
+
+.unbord {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    margin-top: 20px; /* Отступ от верхней карточки */
+    width: 100%;
+    max-width: 800px; /* Чтобы не был слишком широким */
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+h1 {
+    font-weight: 700;
+    color: #333;
+    margin-top: 0;
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+h-poch {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin-top: 0;
+}
+
+h4 {
+    font-weight: 700;
+    color: white;
+    margin-top: 0;
+}
+
+.h7 {
+    font-size: 50px;      /* Было 20px, стало 36px (увеличили) */
+    font-weight: 500;     /* Толщина шрифта (можно поставить bold или 700) */
+    color: black;         /* Цвет текста */
+    margin-top: 0;        /* Отступ сверху */
+    line-height: 1.2;     /* Межстрочный интервал (чтобы текст не слипался) */
+}
+
+.h8 {
+    font-size: 36px;      /* Было 20px, стало 36px (увеличили) */
+    font-weight: 500;     /* Толщина шрифта (можно поставить bold или 700) */
+    color: black;         /* Цвет текста */
+    margin-top: 0;        /* Отступ сверху */
+    line-height: 1.2;     /* Межстрочный интервал (чтобы текст не слипался) */
+}
+
+h6 {
+    font-size: 20px;
+    font-weight: 200;
+    color: white;
+    margin-top: 0;
+    weight=5;
+}
+
+h3 {
+    font-weight: 200;
+    color: #333;
+    margin-top: 0;
+    weight=5;
+}
+
+h2 {
+    color: #333;
+    margin-top: 0;
+    weight=15;
+}
+
+.button-del:hover {
+    background-color: #DC2626;
+    color: white;
+}
+
+/* Строка для неоплаченных заказов */
+.unpaid {
+    background-color: #ffe6e6; /* Светло-красный фон */
+    color: #cc0000;            /* Темно-красный текст */
+}
+
+/* Строка для оплаченных заказов */
+.paid {
+    background-color: #e6ffe6; /* Светло-зеленый фон */
+    color: #006600;            /* Темно-зеленый текст */
+}
+
+/* Чтобы при наведении цвет не пропадал (если у вас есть hover) */
+.unpaid:hover {
+    background-color: #ffcccc;
+}
+
+.button-del {
+    background-color: red;
+    color: black; /* <--- ТЕКСТ ДОЛЖЕН БЫТЬ БЕЛЫМ (или черным) */
+    border: none;
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.button-v:hover {
+    background-color: black;
+    color: white;
+}
+
+.button-v {
+    background-color: green;
+    color: black; /* <--- ТЕКСТ ДОЛЖЕН БЫТЬ БЕЛЫМ (или черным) */
+    border: none;
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button {
+    background-color: #1E3A8A;
+    color: white;
+    border: none;
+    padding: 18px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* Добавим эффект при наведении */
+.button2:hover {
+    background-color: #1E3A8A;
+    color: white;
+}
+
+.button2 {
+    box-shadow: 3px 2px 4px rgba(61, 105, 16, 0.5);
+    border: 2px solid #1E3A8A;     /* Добавляем синюю рамку */
+    background-color: white;
+    color: black;
+    padding: 10px 40px;
+    border-radius: 6px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button1 {
+    background-color: transparent; /* Делаем фон прозрачным */
+    color: #1E3A8A;                /* Меняем цвет текста на цвет бывшего фона (темно-синий) */
+    border: 2px solid #1E3A8A;     /* Добавляем синюю рамку */
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s; /* Плавный переход для фона и текста */
+}
+
+/* Чтобы при наведении кнопка заливалась цветом (эффект инверсии) */
+button1:hover {
+    background-color: #1E3A8A;
+    color: white;
+}
+
+button:hover {
+    background-color: #0056b3; /* Цвет при наведении */
+}
+
+input {
+    width: 100%;
+    padding: 12px; /* Отступы внутри поля */
+    margin-bottom: 15px; /* <--- ВАЖНО: отступ снизу от каждого поля */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* Чтобы padding не ломал ширину */
+    font-size: 16px;
+}
+
+/* Стили для ссылок */
+.link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: white;
+    cursor: pointer;
+    box-sizing: border-box;
+    appearance: none; /* Убирает стандартную стрелку браузера (опционально) */
+}
+
+select:focus {
+    outline: none;
+    border-color: #1E3A8A; /* Синяя рамка при клике */
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Создаем анимацию (набор кадров) */
+@keyframes slideUp {
+    from {
+        opacity: 0; /* Начинаем с полной прозрачности */
+        transform: translateY(30px); /* Смещаем карточку вниз на 30px */
+    }
+    to {
+        opacity: 1; /* Заканчиваем полной непрозрачностью */
+        transform: translateY(0); /* Возвращаем на место */
+    }
+}

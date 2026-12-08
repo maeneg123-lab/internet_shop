@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>оплата</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="service">
+            <h1>к оплате: {{ total }}</h1>
+            <form action="/paying" method="post">
+            <input type="text" name="address" placeholder="введите адресс" required>
+            <button type="submit" style="background-color: #F97316;">оплатить</button>
+        </form>
+        </div>
+        <a class="button" href="/"><button class="button2">назад</button></a>
+    </div>
+</body>
+</html>

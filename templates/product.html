@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>товар: {{ name }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="services">
+            <img src="{{ url }}" height ="100%" width="500px" object-fit="contain" alt=""/>
+            <div class="service">
+                <h1>{{ name }}</h1>
+                <h1>цена: {{ price }}</h1>
+                <a class="button" href="/kor/{{ ID }}"><button>корзину</button></a>
+            </div>
+        </div>
+        <a class="button" href="/"><button class="button2">назад</button></a>
+    </div>
+</body>
+</html>
