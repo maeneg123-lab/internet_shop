@@ -58,15 +58,23 @@
         <div class="services">
             {% for c in categories %}
             {% if c.name == name %}
-                <a class="button" href="{{ c.url }}#products"><button class="button2">{{ c.name }}</button></a>
+                {% if c.name == "все" %}
+                    <a class="button" href="/#products"><button class="button2">{{ c.name }}</button></a>
+                {% else %}
+                    <a class="button" href="/category_page/{{ c.url }}#products"><button class="button2">{{ c.name }}</button></a>
+                {% endif %}
             {% else %}
-                <a class="button" href="{{ c.url }}#products"><button>{{ c.name }}</button></a>
+                {% if c.name == "все" %}
+                    <a class="button" href="/#products"><button>{{ c.name }}</button></a>
+                {% else %}
+                    <a class="button" href="/category_page/{{ c.url }}#products"><button>{{ c.name }}</button></a>
+                {% endif %}
             {% endif %}
             {% endfor %}
         </div>
         <div class="products">
             {% for p in products %}
-            {% if p.ID == 1 %}
+            {% if p.New == 1 %}
             <div class="services-product">
             {% endif %}
             <div class="service">
@@ -77,7 +85,7 @@
             </a>
             <a class="button" href="/kor/{{ p.ID }}"><button>в корзину</button></a>
             </div>
-            {% if p.ID % 4 == 0 %}
+            {% if p.New % 4 == 0 %}
                 </div>
                 <div class="services-product">
             {% endif %}

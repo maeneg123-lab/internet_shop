@@ -30,7 +30,7 @@ products = [
   {"ID": 8, "Name": "Стикерпак Автолюбитель", "Price": 500, "weight": 20, "Category": "Аксессуары", "url": "https://a.allegroimg.com/original/11bb4c/3ef1cfa7412fb553d8ca46f5fb2d/Oplatek-na-Tort-PORSCHE-Dekoracja-do-Tortu-wydruk-Cukrowy-A4"}
 ]
 
-categories = [{"name":"все" ,"url": "/"}, {"name":"Аксессуары" ,"url": "/acs"}, {"name":"Одежда" , "url" : "/clothes"}, {"name":"Модели и уход" ,"url": "/models"}]
+categories = [{"name":"все" ,"url": ""}, {"name":"Аксессуары" ,"url": "acs"}, {"name":"Одежда" , "url" : "clothes"}, {"name":"Модели и уход" ,"url": "models"}]
 
 new_id = 2
 koky = []
@@ -54,7 +54,7 @@ async def read_root(request: Request):
                         total += p["Price"]
     new = 1
     for i in products:
-        i['ID'] = new
+        i['New'] = new
         new += 1
     response = templates.TemplateResponse(request=request, name="index.html", context={"products": products, "total": total, "categories": categories, "name" : "все"})
     prov = False
@@ -67,17 +67,11 @@ async def read_root(request: Request):
         koky.append({"kok":kok, "value":[], "city" : ""})
     return response
 
-@app.get("/clothes", response_class=HTMLResponse)
-async def clothes_page(request: Request):
-    return category(request, "Одежда")
-
-@app.get("/acs", response_class=HTMLResponse)
-async def acs_page(request: Request):
-    return category(request, "Аксессуары")
-
-@app.get("/models", response_class=HTMLResponse)
-async def models_page(request: Request):
-    return category(request, "Модели и уход")
+@app.get("/category_page/{name}", response_class=HTMLResponse)
+async def models_page(request: Request, name : str):
+    for i in categories:
+        if i["url"] == name:
+            return category(request, i['name'])
 
 def category(request, name):
     total = 0
@@ -91,7 +85,7 @@ def category(request, name):
     new = 1
     for i in products:
         if i['Category'] == name:
-            i['ID'] = new
+            i['New'] = new
             p.append(i)
             new += 1
     response = templates.TemplateResponse(request=request, name="index.html", context={"products": p, "total": total, "categories": categories, "name" : name})
@@ -107,7 +101,7 @@ def category(request, name):
 
 @app.get("/admin", response_class=HTMLResponse)
 async def read_root(request: Request):
-    return templates.TemplateResponse(request=request, name="admin.html", context={"products": products, "orders": orders})
+    return templates.TemplateResponse(request=request, name="admin.html", context={"products": products, "orders": orders, "categories": categories})
 
 
 @app.get("/korzin", response_class=HTMLResponse)
@@ -172,6 +166,11 @@ async def read_root(request: Request, id: int):
                 i['value'].append(id)
     return RedirectResponse(url=f"/", status_code=303)
 
+@app.get("/add_cat", response_class=HTMLResponse)
+async def read_root(request: Request, name: str = Form(...), url : str = Form(...)):
+    categories.append({"Name":name, "url" : url})
+    return RedirectResponse(url=f"/admin", status_code=303)
+
 @app.get("/del_p/{id}", response_class=HTMLResponse)
 async def read_root(request: Request, id: int):
     for i in products:
@@ -186,10 +185,10 @@ async def read_root(request: Request, id: int):
             return templates.TemplateResponse(request=request, name="product.html", context={"name": i['Name'], "url": i['url'], "price" : i['Price'], "ID": i['ID']})
 
 @app.post("/add_p", response_class=HTMLResponse)
-async def read_root(request: Request, name: str = Form(...), cost: str = Form(...), weight: str = Form(...)):
+async def read_root(request: Request, name: str = Form(...), cost: str = Form(...), weight: str = Form(...), category: str = Form(...), url: str = Form(...)):
     global new_id
     new_id = new_id + 1
-    products.append({"ID":new_id, "Name":name, "Price":cost, "weight":weight})
+    products.append({"ID":new_id, "Name":name, "Price":cost, "weight":weight, "Category":category, "url" : url})
     return RedirectResponse(url=f"/admin", status_code=303)
 
 @app.post("/dost", response_class=HTMLResponse)
