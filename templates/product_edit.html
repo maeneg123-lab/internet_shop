@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>изменение продукта</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <form action="/edit_p/name/{{ id }}" method="post">
+            <div class="services">
+                <input type="text" name="amount" placeholder="{{ name }}" required>
+                <button type="submit" style="background-color: #F97316;">изменить имя</button>
+            </div>
+        </form>
+        <form action="/edit_p/weight/{{ id }}" method="post">
+            <div class="services">
+                <input type="text" name="amount" placeholder="{{ weight }}" required>
+                <button type="submit" style="background-color: #F97316;">изменить вес</button>
+            </div>
+        </form>
+        <form action="/edit_p/price/{{ id }}" method="post">
+            <div class="services">
+                <input type="text" name="amount" placeholder="{{ price }}" required>
+                <button type="submit" style="background-color: #F97316;">изменить цену</button>
+            </div>
+        </form>
+        <form action="/edit_p/url/{{ id }}" method="post">
+            <div class="services">
+                <input type="text" name="amount" placeholder="{{ url }}" required>
+                <button type="submit" style="background-color: #F97316;">изменить картинку(ссылку)</button>
+            </div>
+        </form>
+        <form action="/edit_p/category/{{ id }}" method="post">
+            <div class="services">
+                <select name="amount">
+                <option value="" disabled selected>{{ category }}</option>
+                {% for c in categories %}
+                    <option value="{{ c.name }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+                <button type="submit" style="background-color: #F97316;">изменить категорию</button>
+            </div>
+        </form>
+        <a class="button" href="/admin"><button class="button2">назад</button></a>
+    </div>
+</body>
+</html>

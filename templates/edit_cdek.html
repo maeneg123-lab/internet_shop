@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>изменение доставки и оплаты</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="card">
+        <form action="/cdek_edit/client" method="post">
+            <div class="services">
+                <input type="text" name="amount" placeholder="{{ client }}" required>
+                <button type="submit" style="background-color: #F97316;">изменить client id</button>
+            </div>
+        </form>
+        <form action="/cdek_edit/secret" method="post">
+            <div class="services">
+                <input type="text" name="amount" placeholder="{{ secret }}" required>
+                <button type="submit" style="background-color: #F97316;">изменить secret</button>
+            </div>
+        </form>
+        <a class="button" href="/admin"><button class="button2">назад</button></a>
+    </div>
+</body>
+</html>

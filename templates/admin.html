@@ -21,6 +21,7 @@
             <input type="text" name="weight" placeholder="введите вес" required>
             <button type="submit" style="background-color: #F97316;">добавить</button>
         </form>
+        <br><br><br>
         <h1>список товаров</h1>
         <div class="products">
             {% for p in products %}
@@ -28,7 +29,7 @@
             <div class="services-product">
             {% endif %}
             <div class="service">
-            <a href="/product/{{ p.ID }}" class="product">
+            <a href="/edit_poruct/{{ p.ID }}" class="product">
                 <img src="{{ p.url }}" height ="100%" width="200px" object-fit="contain" alt=""/>
                 <h1>{{ p.Name }}</h1>
                 <h3>цена: {{ p.Price }}</h3>
@@ -41,17 +42,29 @@
             {% endif %}
             {% endfor %}
         </div>
+            <br><br><br>
         <h1>добавление категории</h1>
         <form action="/add_p" method="post">
             <input type="text" name="name" placeholder="введите название новой категории" required>
             <input type="text" name="url" placeholder="введите ссылку новой категории" required>
             <button type="submit" style="background-color: #F97316;">добавить категорию</button>
         </form>
+            <form action="/del_category" method="post">
+            <select name="category">
+                <option value="" disabled selected>Выберите категорию</option>
+                {% for c in categories %}
+                    <option value="{{ c.name }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" style="background-color: #F97316;">удалить категрию</button>
+        </form>
+        <br><br><br>
+        <a class="button" href="/edit_cdek_dost"><button class="button2">изменить данные сдэк</button></a>
+            <br><br><br>
         <h1>список заказов</h1>
         {% for o in orders %}
         <h1>{{ o }}</h1>
         {% endfor %}
-
     </div>
 </body>
 </html>

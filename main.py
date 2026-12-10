@@ -1,4 +1,4 @@
-from imp import new_module
+import types
 
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -18,6 +18,8 @@ from fordost import destanation, search_city, order
 passwordhech = ""
 
 orders = []
+
+cdek_data_for_dost = {"Client_id" : "", "Secret" : ""}
 
 products = [
   {"ID": 1, "Name": "Футболка Porsche Carrera S", "Price": 2500, "weight": 200, "Category": "Одежда", "url": "https://basket-45.wbbasket.ru/vol12849/part1284933/1284933248/images/big/1.webp"},
@@ -103,6 +105,10 @@ def category(request, name):
 async def read_root(request: Request):
     return templates.TemplateResponse(request=request, name="admin.html", context={"products": products, "orders": orders, "categories": categories})
 
+@app.get("/edit_cdek_dost", response_class=HTMLResponse)
+async def read_root(request: Request):
+    return templates.TemplateResponse(request=request, name="edit_cdek.html", context={"client" : cdek_data_for_dost['Client_id'], "secret" : cdek_data_for_dost['Secret']})
+
 
 @app.get("/korzin", response_class=HTMLResponse)
 async def read_root(request: Request):
@@ -171,11 +177,48 @@ async def read_root(request: Request, name: str = Form(...), url : str = Form(..
     categories.append({"Name":name, "url" : url})
     return RedirectResponse(url=f"/admin", status_code=303)
 
+@app.post("/cdek_edit/{name}", response_class=HTMLResponse)
+async def read_root(request: Request, name: str, amount : str = Form(...)):
+    if name == "client":
+        cdek_data_for_dost['Client_id'] = amount
+    if name == "secret":
+        cdek_data_for_dost["Secret"] = amount
+    return RedirectResponse(url=f"/admin", status_code=303)
+
+@app.post("/edit_p/{name}/{id}", response_class=HTMLResponse)
+async def read_root(request: Request, id: int, name: str, amount : str = Form(...)):
+    for i in products:
+        if i['ID'] == id:
+            if name == "name":
+                i["Name"] = amount
+            if name == "weight":
+                i["weight"] = amount
+            if name == "price":
+                i["Price"] = amount
+            if name == "url":
+                i["url"] = amount
+            if name == "category":
+                i["Category"] = amount
+    return RedirectResponse(url=f"/admin", status_code=303)
+
+@app.get("/edit_poruct/{id}", response_class=HTMLResponse)
+async def read_root(request: Request, id: int):
+    for i in products:
+        if i['ID'] == id:
+            return templates.TemplateResponse(request=request, name="product_edit.html", context={"name": i['Name'], "url": i['url'], "price" : i['Price'], "id": i['ID'], "weight": i['weight'], "categories": categories, "category": i['Category']})
+
 @app.get("/del_p/{id}", response_class=HTMLResponse)
 async def read_root(request: Request, id: int):
     for i in products:
         if i['ID'] == id:
             products.remove(i)
+    return RedirectResponse(url=f"/admin", status_code=303)
+
+@app.get("/del_category", response_class=HTMLResponse)
+async def read_root(request: Request, category : str = Form(...)):
+    for i in categories:
+        if i['name'] == category:
+            categories.remove(i)
     return RedirectResponse(url=f"/admin", status_code=303)
 
 @app.get("/product/{id}", response_class=HTMLResponse)
